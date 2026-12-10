@@ -1,0 +1,41 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+.application-item{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.application-item-header, .application-item-body{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-direction: column;
+    margin: 10px 0;
+}
+.application-item-header h1{
+    font-size: 17px;
+    font-weight: 700;
+    color: #171B3D;
+}
+.application-item-header h3{
+    font-size: 13px;
+    font-weight: 400;
+    color: #737B91;
+}
+.application-item-body h2{
+    font-size: 14px;
+    font-weight: 550;
+    color: #4B556B;
+}
+.application-item-body p{
+    width: 100px;
+    height: 20px;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+}

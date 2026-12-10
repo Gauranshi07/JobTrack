@@ -4,7 +4,15 @@
     box-sizing: border-box;
     font-family: 'Inter', sans-serif;
 }
-.dashboard{
+.statcards{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    padding: 20px 35px;
+}
+.applications-interview-section{
     width: 100%;
     height: 100%;
     display: flex;
