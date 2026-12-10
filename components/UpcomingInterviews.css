@@ -1,0 +1,42 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+.upcoming-interviews{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 450px;
+    height: auto;
+    border: 1px solid #DDE3F5;
+    border-radius: 14px;
+    padding: 20px;
+    background-color: #EEF2FF;
+    box-shadow: 0 4px 12px rgba(9,9,47,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.upcoming-interviews:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(9, 9, 47, 0.12);
+    border-color: #C7D2FE;
+}
+.upcoming-interviews .upcoming-interviews-header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: none;
+}
+.upcoming-interviews .upcoming-interviews-header h1{
+    font-size: 18px;
+    font-weight: 600;
+    color: #09092F;
+}
+.upcoming-interviews .upcoming-interviews-header p{
+    display: flex;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #5145CD;
+}

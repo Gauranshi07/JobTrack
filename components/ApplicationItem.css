@@ -12,7 +12,7 @@
 .application-item-header, .application-item-body{
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     flex-direction: column;
     margin: 10px 0;
 }

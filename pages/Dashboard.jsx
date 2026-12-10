@@ -3,6 +3,7 @@ import StatCard from '../components/StatCard.jsx'
 import {BriefcaseBusiness, Send, Calendar, Trophy, X} from 'lucide-react'
 import RecentApplications from '../components/RecentApplications.jsx'
 import './Dashboard.css'
+import UpcomingInterviews from '../components/UpcomingInterviews.jsx'
 
 
 const Dashboard = () => {
@@ -17,6 +18,7 @@ const Dashboard = () => {
         </div>
         <div className="applications-interview-section">
             <RecentApplications/>
+            <UpcomingInterviews/>
         </div>
     </div>
   )

@@ -1,0 +1,24 @@
+import React from 'react'
+import './InterviewItem.css'
+
+const InterviewItem = ({company,title,date,month,status,round,color,statusbg}) => {
+  return (
+    <div className="interview-item">
+        <div className="interview-item-info">
+        <div className="interview-item-date">
+            <p style={{color:color,backgroundColor:statusbg}}><span style={{fontSize: '18px' , fontWeight: '700'}}>{date}</span>{month}</p>
+        </div>
+        <div className="interview-item-header">
+            <h1>{company}</h1>
+            <h3 style={{fontSize: '14px'}}>{title}</h3>
+            <h4 style={{fontSize: '12px'}}>{round}</h4>
+        </div>
+        </div>
+        <div className="interview-item-body">
+            <p style={{ color: color, backgroundColor: statusbg }}>{status}</p>
+        </div>
+    </div>
+  )
+}
+
+export default InterviewItem

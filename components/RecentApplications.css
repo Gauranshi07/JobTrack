@@ -9,6 +9,12 @@
     padding: 20px;
     background-color: #EEF2FF;
     box-shadow: 0 4px 12px rgba(9,9,47,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.recent-applications:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(9, 9, 47, 0.12);
+    border-color: #C7D2FE;
 }
 .recent-applications .main-content{
     display: flex;
