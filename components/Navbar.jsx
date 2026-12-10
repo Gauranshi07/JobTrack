@@ -1,5 +1,5 @@
 import React from 'react'
-import {Search, Bell} from 'lucide-react'
+import {Search, Bell,Plus} from 'lucide-react'
 import './Navbar.css'
 
 const Navbar = () => {
@@ -7,12 +7,13 @@ const Navbar = () => {
     <div className="navbar">
         <div className="navbar-title">
             <h1>Dashboard</h1>
-            <h3>Welcome back! Here's your overview</h3>
+            <h3>Track your job search progress and stay on top of your opportunities.</h3>
         </div>
         <div className="navbar-profile">
-            <Search size={30}/>
-            <Bell size={30} />
-            <span>G</span>
+          <button className="navbar-profile-button"><Plus size={20}/>Add Application</button>
+          <Search size={24}/>
+          <Bell size={24} />
+          <span>G</span>
         </div>
     </div>
   )

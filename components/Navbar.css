@@ -41,12 +41,28 @@
 }
 .navbar-profile span{
     font-size: 18px;
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
     background-color: #A5B4FC;
     color: #09092F;
     border-radius: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.navbar-profile-button{
+    background-color: #232e65;
+    color: #fafafb;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+.navbar-profile-button:hover{
+    background-color: #90aade;
+    color: #191212;
 }

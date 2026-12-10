@@ -2,6 +2,7 @@ import React from 'react'
 import Sidebar from '.././components/Sidebar.jsx'
 import Navbar from '.././components/Navbar.jsx'
 import './App.css'
+import Dashboard from '../pages/Dashboard.jsx'
 
 const App = () => {
   return (
@@ -9,6 +10,7 @@ const App = () => {
       <Sidebar/>
       <div className="main-content">
         <Navbar/>
+        <Dashboard/>
       </div>
     </div>
   )
