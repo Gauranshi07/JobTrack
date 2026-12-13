@@ -6,7 +6,7 @@ import './Dashboard.css'
 import UpcomingInterviews from '../components/UpcomingInterviews.jsx'
 
 
-const Dashboard = () => {
+const Dashboard = ({applications}) => {
   return (
     <div className="dashboard">
         <div className="statcards">
@@ -17,7 +17,7 @@ const Dashboard = () => {
         <StatCard icon={<X />} count="1" title="Rejected" color="#FDECEC" iconColor="#D45B62" iconBg="#FAD8DC"/>
         </div>
         <div className="applications-interview-section">
-            <RecentApplications/>
+            <RecentApplications applications={applications}/>
             <UpcomingInterviews/>
         </div>
     </div>

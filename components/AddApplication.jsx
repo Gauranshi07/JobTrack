@@ -3,7 +3,7 @@ import {X} from 'lucide-react'
 import {useState} from 'react'
 import './AddApplication.css'
 
-const AddApplication = ({closeModal}) => {
+const AddApplication = ({closeModal,addApplication}) => {
   const [formData,setFormData] = useState({
       companyName: "",
       jobRole: "",
@@ -19,11 +19,12 @@ function handleFormData(evt){
 
 function handleFormSubmit(evt){
   evt.preventDefault();
+  addApplication(formData);
   setFormData({
       companyName: "",
       jobRole: "",
       applicationDate: "",
-      status: "applied"
+      status: "Applied"
   })
 }
   return (
@@ -46,11 +47,11 @@ function handleFormSubmit(evt){
 
           <label htmlFor="status">Status</label>
           <select name="status" id="status" value={formData.status} onChange={handleFormData} required>
-            <option value="applied">Applied</option>
-            <option value="assessment">Assessment</option>
-            <option value="interview">Interview</option>
-            <option value="selected">Selected</option>
-            <option value="rejected">Rejected</option>
+            <option value="Applied">Applied</option>
+            <option value="Assessment">Assessment</option>
+            <option value="Interview">Interview</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
           </select>
         <div className="modal-footer">
           <button className="cancel-button" type="button" onClick={closeModal}>

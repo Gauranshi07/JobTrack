@@ -17,14 +17,20 @@ const App = () => {
   function closeModal(){
       setShowModal(false);
   }
-  // let handleModal= handleShowModal;
+  
+  function handleApplicationData(newApplication){
+    setApplications((currState)=>{
+       return [...currState, newApplication]
+    })
+    closeModal();
+  }
   return (
     <div className="app-container">
       <Sidebar/>
       <div className="main-content">
         <Navbar handleModal={openHandler}/>
-        { showModal && <AddApplication closeModal={closeModal}/>}
-        <Dashboard/>
+        { showModal && <AddApplication closeModal={closeModal} addApplication={handleApplicationData} />}
+        <Dashboard applications={applications} />
       </div>
     </div>
   )
