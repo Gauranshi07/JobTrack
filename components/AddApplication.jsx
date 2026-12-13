@@ -1,0 +1,70 @@
+import React from 'react'
+import {X} from 'lucide-react'
+import {useState} from 'react'
+import './AddApplication.css'
+
+const AddApplication = ({closeModal}) => {
+  const [formData,setFormData] = useState({
+      companyName: "",
+      jobRole: "",
+      applicationDate: "",
+      status: "applied"
+})
+
+function handleFormData(evt){
+  setFormData((currData)=>{
+    return { ...currData, [evt.target.name] : evt.target.value}
+ })
+}
+
+function handleFormSubmit(evt){
+  evt.preventDefault();
+  setFormData({
+      companyName: "",
+      jobRole: "",
+      applicationDate: "",
+      status: "applied"
+  })
+}
+  return (
+    <div className="modal-overlay">
+      <div className="modal-container">
+        <div className="modal-header">
+          <h2>Add New Application</h2>
+          <X onClick={closeModal} />
+        </div>
+        <div className="modal-form">
+          <form onSubmit={handleFormSubmit}>
+          <label htmlFor="company-name">Company Name</label>
+          <input type="text" placeholder="Company Name" name="companyName" id="company-name" value={formData.companyName} onChange={handleFormData} required />
+
+          <label htmlFor="job-role">Job Role</label>
+          <input type="text" placeholder="Job Role" name="jobRole" id="job-role" value={formData.jobRole} onChange={handleFormData} required />
+
+          <label htmlFor="application-date">Application Date</label>
+          <input type="date" name="applicationDate" id="application-date" value={formData.applicationDate} onChange={handleFormData} required/>
+
+          <label htmlFor="status">Status</label>
+          <select name="status" id="status" value={formData.status} onChange={handleFormData} required>
+            <option value="applied">Applied</option>
+            <option value="assessment">Assessment</option>
+            <option value="interview">Interview</option>
+            <option value="selected">Selected</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        <div className="modal-footer">
+          <button className="cancel-button" type="button" onClick={closeModal}>
+            Cancel
+          </button>
+          <button className="submit-button" type="submit">
+            Save Application
+          </button>
+        </div>
+        </form>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default AddApplication

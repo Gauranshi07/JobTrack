@@ -2,7 +2,7 @@ import React from 'react'
 import {Search, Bell,Plus} from 'lucide-react'
 import './Navbar.css'
 
-const Navbar = () => {
+const Navbar = ({handleModal}) => {
   return (
     <div className="navbar">
         <div className="navbar-title">
@@ -10,7 +10,9 @@ const Navbar = () => {
             <h3>Track your job search progress and stay on top of your opportunities.</h3>
         </div>
         <div className="navbar-profile">
-          <button className="navbar-profile-button"><Plus size={20}/>Add Application</button>
+          <button className="navbar-profile-button" onClick={handleModal}>
+            <Plus size={20}/>Add Application
+          </button>
           <Search size={24}/>
           <Bell size={24} />
           <span>G</span>
