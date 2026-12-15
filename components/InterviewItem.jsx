@@ -1,12 +1,17 @@
 import React from 'react'
 import './InterviewItem.css'
 
-const InterviewItem = ({company,title,date,month,status,round,color,statusbg}) => {
+const InterviewItem = ({company,title,status,date,round,color,statusbg}) => {
+
+    const dateObj = new Date(date + "T00:00:00");
+    const day = dateObj.getDate();
+    const monthName = dateObj.toLocaleString("en-US", { month: "short" }).toUpperCase();
+
   return (
     <div className="interview-item">
         <div className="interview-item-info">
         <div className="interview-item-date">
-            <p style={{color:color,backgroundColor:statusbg}}><span style={{fontSize: '18px' , fontWeight: '700'}}>{date}</span>{month}</p>
+            <p style={{color:color,backgroundColor:statusbg}}><span style={{fontSize: '15px' , fontWeight: '700'}}>{day}</span>{monthName}</p>
         </div>
         <div className="interview-item-header">
             <h1>{company}</h1>

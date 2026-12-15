@@ -3,7 +3,7 @@ import './UpcomingInterviews.css'
 import {ArrowRight} from 'lucide-react'
 import InterviewItem from './InterviewItem.jsx'
 
-const UpcomingInterviews = () => {
+const UpcomingInterviews = ({interviews}) => {
   return (
     <div className="upcoming-interviews">
         <div className="upcoming-interviews-header">
@@ -12,11 +12,39 @@ const UpcomingInterviews = () => {
         </div>
         <hr></hr>
         <div className="upcoming-interviews-list">
-            <InterviewItem company="Google" title="Software Engineer" date="12" month="DEC" status="Upcoming" round="Technical Round 1" color="#69a3ee" statusbg="#d7e6fb"/>
-            <hr></hr>
-            <InterviewItem company="Facebook" title="Backend Developer" date="15" month="DEC" status="Scheduled" round="Online Assessment" color="#8a6bc9" statusbg="#e8defe"/>
-            <hr></hr>
-            <InterviewItem company="Microsoft" title="Full Stack Engineer" date="20" month="DEC" status="Upcoming" round="HR Round" color="#509f7a" statusbg="#E6F7EF"/>
+            {
+            interviews.map((interview)=>{
+              let color="#8055C7"
+              let statusbg="#E5D8FF"
+
+              if(interview.status==="Scheduled"){
+                color="#8055C7"
+                statusbg="#E5D8FF"
+              }
+              else if(interview.status==="Completed"){
+                color="#269568"
+                statusbg="#D0F0DF"
+              }
+              else if(interview.status==="Cancelled"){
+                color="#D45B62"
+                statusbg="#FAD8DC"
+              }
+              return(
+                <div>
+                  <InterviewItem company={interview.companyName}
+                  title={interview.jobRole}
+                  date={interview.interviewDate}
+                  round={interview.interviewRound}
+                  status={interview.status}
+                  color={color}
+                  statusbg={statusbg}
+                  />
+                  <hr></hr>
+
+                </div>
+              )
+            })
+          }
         </div>
     </div>
   )

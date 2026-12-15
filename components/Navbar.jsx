@@ -10,8 +10,11 @@ const Navbar = ({handleModal}) => {
             <h3>Track your job search progress and stay on top of your opportunities.</h3>
         </div>
         <div className="navbar-profile">
-          <button className="navbar-profile-button" onClick={handleModal}>
+          <button className="navbar-profile-button" onClick={()=> handleModal("application")}>
             <Plus size={20}/>Add Application
+          </button>
+          <button className="navbar-profile-button" onClick={()=> handleModal("interview")}>
+            <Plus size={20}/>Add Interview
           </button>
           <Search size={24}/>
           <Bell size={24} />

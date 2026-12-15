@@ -6,7 +6,7 @@ import './Dashboard.css'
 import UpcomingInterviews from '../components/UpcomingInterviews.jsx'
 
 
-const Dashboard = ({applications}) => {
+const Dashboard = ({applications,interviews}) => {
   return (
     <div className="dashboard">
         <div className="statcards">
@@ -18,7 +18,7 @@ const Dashboard = ({applications}) => {
         </div>
         <div className="applications-interview-section">
             <RecentApplications applications={applications}/>
-            <UpcomingInterviews/>
+            <UpcomingInterviews interviews={interviews} />
         </div>
     </div>
   )

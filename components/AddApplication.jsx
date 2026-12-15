@@ -8,7 +8,7 @@ const AddApplication = ({closeModal,addApplication}) => {
       companyName: "",
       jobRole: "",
       applicationDate: "",
-      status: "applied"
+      status: "Applied"
 })
 
 function handleFormData(evt){

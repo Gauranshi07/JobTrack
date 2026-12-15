@@ -34,3 +34,7 @@
     font-weight: 600;
     color: #5145CD;
 }
+.applications-list{
+    max-height: 300px;
+    overflow-y: auto;
+}

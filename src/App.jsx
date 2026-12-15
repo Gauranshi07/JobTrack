@@ -5,17 +5,19 @@ import './App.css'
 import Dashboard from '../pages/Dashboard.jsx'
 import {useState} from 'react'
 import AddApplication from '.././components/AddApplication.jsx'
+import AddInterview from '.././components/AddInterview.jsx'
 
 const App = () => {
 
-  const [showModal,setShowModal]=useState(false);
+  const [modalType, setModalType] = useState(null);
   const [applications,setApplications]=useState([]);
+  const [interviews,setInterviews]=useState([]);
 
-  function openHandler(){
-      setShowModal(true);
+  function openHandler(type){
+      setModalType(type);
   }
   function closeModal(){
-      setShowModal(false);
+      setModalType(null);
   }
   
   function handleApplicationData(newApplication){
@@ -24,13 +26,21 @@ const App = () => {
     })
     closeModal();
   }
+
+  function handleInterviewData(newInterview){
+    setInterviews((currState)=>{
+      return [...currState, newInterview]
+    })
+    closeModal();
+  }
   return (
     <div className="app-container">
       <Sidebar/>
       <div className="main-content">
         <Navbar handleModal={openHandler}/>
-        { showModal && <AddApplication closeModal={closeModal} addApplication={handleApplicationData} />}
-        <Dashboard applications={applications} />
+        {modalType==="application" && (<AddApplication closeModal={closeModal} addApplication={handleApplicationData} />)}
+        {modalType==="interview" && (<AddInterview closeModal={closeModal} addInterview={handleInterviewData} />)}
+        <Dashboard applications={applications} interviews={interviews} />
       </div>
     </div>
   )

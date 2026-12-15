@@ -6,7 +6,6 @@
 }
 .sidebar{
     width: 270px;
-    height: 100vh;
     background-color:rgb(9, 9, 47);
     overflow: hidden;
     flex-shrink: 0;

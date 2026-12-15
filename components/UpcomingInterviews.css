@@ -40,3 +40,7 @@
     font-weight: 600;
     color: #5145CD;
 }
+.upcoming-interviews-list{
+    max-height: 300px;
+    overflow-y: auto;
+}
