@@ -1,17 +1,40 @@
 import React from 'react'
+import {Routes,Route} from 'react-router-dom'
 import Sidebar from '.././components/Sidebar.jsx'
 import Navbar from '.././components/Navbar.jsx'
 import './App.css'
 import Dashboard from '../pages/Dashboard.jsx'
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
 import AddApplication from '.././components/AddApplication.jsx'
 import AddInterview from '.././components/AddInterview.jsx'
 
 const App = () => {
 
   const [modalType, setModalType] = useState(null);
-  const [applications,setApplications]=useState([]);
-  const [interviews,setInterviews]=useState([]);
+  const [applications,setApplications]=useState(()=>{
+    let dataAppli=localStorage.getItem("applications")
+    if(dataAppli===null){
+      return []
+    }
+    else{
+      return JSON.parse(dataAppli)
+    }
+  });
+
+  const [interviews,setInterviews]=useState(()=>{
+    let dataInter=localStorage.getItem("interviews")
+    if(dataInter===null){
+      return []
+    }
+    else{
+      return JSON.parse(dataInter)
+    }
+  });
+
+  useEffect(()=>{
+    localStorage.setItem("applications",JSON.stringify(applications))
+    localStorage.setItem("interviews",JSON.stringify(interviews))
+  },[applications,interviews])
 
   function openHandler(type){
       setModalType(type);
