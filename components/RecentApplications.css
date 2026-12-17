@@ -38,3 +38,6 @@
     max-height: 300px;
     overflow-y: auto;
 }
+.applications-list > div:last-child hr{
+    display: none;
+}

@@ -44,3 +44,6 @@
     max-height: 300px;
     overflow-y: auto;
 }
+.upcoming-interviews-list > div:last-child hr{
+    display: none;
+}

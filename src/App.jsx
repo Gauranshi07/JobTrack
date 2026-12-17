@@ -7,6 +7,7 @@ import Dashboard from '../pages/Dashboard.jsx'
 import {useState, useEffect} from 'react'
 import AddApplication from '.././components/AddApplication.jsx'
 import AddInterview from '.././components/AddInterview.jsx'
+import Applications from '../pages/Applications.jsx'
 
 const App = () => {
 
@@ -63,7 +64,10 @@ const App = () => {
         <Navbar handleModal={openHandler}/>
         {modalType==="application" && (<AddApplication closeModal={closeModal} addApplication={handleApplicationData} />)}
         {modalType==="interview" && (<AddInterview closeModal={closeModal} addInterview={handleInterviewData} />)}
-        <Dashboard applications={applications} interviews={interviews} />
+        <Routes >
+          <Route path="/" element={<Dashboard applications={applications} interviews={interviews} />} />
+          <Route path="/application" element={<Applications applications={applications}/>} />
+        </Routes>
       </div>
     </div>
   )
