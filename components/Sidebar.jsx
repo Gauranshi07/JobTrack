@@ -16,7 +16,7 @@ const Sidebar = () => {
             <ul>
                 <li><NavLink to="/" className={({isActive}) => isActive ? "active" : ""}><LayoutDashboard /> Dashboard</NavLink></li>
                 <li><NavLink to="/application"><BriefcaseBusiness /> Applications</NavLink></li>
-                <li><NavLink to=""><Calendar /> Interviews</NavLink></li>
+                <li><NavLink to="/interview"><Calendar /> Interviews</NavLink></li>
                 <li><NavLink to=""><BarChart /> Analytics</NavLink></li>
             </ul>
         </div>
