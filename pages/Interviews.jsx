@@ -20,12 +20,12 @@ const Interviews = ({interviews}) => {
 
   return (
     <div className="applications-page">
-      <div className="heading">
+      {/* <div className="heading">
         <h1>My Interviews</h1>
         <p>{interviews.length === 0 ? "No interviews yet" : `${interviews.length} Interviews`}</p>
       </div>
 
-      <div className="sub-heading">Track and manage all your job interviews</div>
+      <div className="sub-heading">Track and manage all your job interviews</div> */}
 
       <div className="search-input">
         <Search size={18}/>

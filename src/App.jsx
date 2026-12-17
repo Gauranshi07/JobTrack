@@ -1,5 +1,5 @@
 import React from 'react'
-import {Routes,Route} from 'react-router-dom'
+import {Routes,Route, useLocation} from 'react-router-dom'
 import Sidebar from '.././components/Sidebar.jsx'
 import Navbar from '.././components/Navbar.jsx'
 import './App.css'
@@ -32,6 +32,7 @@ const App = () => {
       return JSON.parse(dataInter)
     }
   });
+  const location=useLocation();
 
   useEffect(()=>{
     localStorage.setItem("applications",JSON.stringify(applications))
@@ -58,11 +59,28 @@ const App = () => {
     })
     closeModal();
   }
+
+  let pageTitle = "Dashboard";
+  let pageSubTitle = "Track your job search progress and stay on top of your opportunities.";
+
+    if(location.pathname === "/"){
+      pageTitle = "Dashboard"
+      pageSubTitle = "Track your job search progress and stay on top of your opportunities.";
+    }
+    else if(location.pathname === "/application"){
+      pageTitle = "My Applications"
+      pageSubTitle = "Track and manage all your job applications.";
+    }
+    else if(location.pathname === "/interview"){
+      pageTitle = "My Interviews"
+      pageSubTitle = "Track and manage all your job interviews.";
+    }
+
   return (
     <div className="app-container">
       <Sidebar/>
       <div className="main-content">
-        <Navbar handleModal={openHandler}/>
+        <Navbar handleModal={openHandler} title={pageTitle} subTitle={pageSubTitle} />
         {modalType==="application" && (<AddApplication closeModal={closeModal} addApplication={handleApplicationData} />)}
         {modalType==="interview" && (<AddInterview closeModal={closeModal} addInterview={handleInterviewData} />)}
         <Routes >

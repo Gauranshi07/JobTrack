@@ -2,12 +2,12 @@ import React from 'react'
 import {Search, Bell,Plus} from 'lucide-react'
 import './Navbar.css'
 
-const Navbar = ({handleModal}) => {
+const Navbar = ({handleModal,title,subTitle}) => {
   return (
     <div className="navbar">
         <div className="navbar-title">
-            <h1>Dashboard</h1>
-            <h3>Track your job search progress and stay on top of your opportunities.</h3>
+            <h1>{title}</h1>
+            <h3>{subTitle}</h3>
         </div>
         <div className="navbar-profile">
           <button className="navbar-profile-button" onClick={()=> handleModal("application")}>
