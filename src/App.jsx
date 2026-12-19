@@ -9,6 +9,7 @@ import AddApplication from '.././components/AddApplication.jsx'
 import AddInterview from '.././components/AddInterview.jsx'
 import Applications from '../pages/Applications.jsx'
 import Interviews from '../pages/Interviews.jsx'
+import Analytics from '../pages/Analytics.jsx'
 
 const App = () => {
 
@@ -75,6 +76,10 @@ const App = () => {
       pageTitle = "My Interviews"
       pageSubTitle = "Track and manage all your job interviews.";
     }
+    else if(location.pathname === "/analytic"){
+      pageTitle = "Analytics"
+      pageSubTitle = "Get insights into your job search progress and track your application performance.";
+    }
 
   return (
     <div className="app-container">
@@ -87,6 +92,7 @@ const App = () => {
           <Route path="/" element={<Dashboard applications={applications} interviews={interviews} />} />
           <Route path="/application" element={<Applications applications={applications}/>} />
           <Route path="/interview" element={<Interviews interviews={interviews}/>} />
+          <Route path="/analytic" element={<Analytics interviews={interviews} applications={applications}/>} />
         </Routes>
       </div>
     </div>

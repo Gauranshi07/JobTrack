@@ -1,0 +1,59 @@
+.analytics-page {
+    padding: 30px;
+    background-color: #F8F9FC;
+    min-height: 100%;
+}
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+.pie-chart {
+    background: #F1F0FF;
+    border: 1px solid #E8EAF2;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(9, 9, 47, 0.05);
+    width: 100%;
+    min-width: 0;
+}
+.chart-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #09092F;
+    margin: 0 0 18px;
+}
+.pie-chart .recharts-wrapper {
+    margin: 0 auto;
+}
+.pie-chart .recharts-legend-item {
+    margin-bottom: 18px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+    .statcards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .analytics-page {
+        padding: 16px;
+    }
+
+    .statcards {
+        grid-template-columns: 1fr;
+    }
+
+    .pie-chart {
+        padding: 16px;
+        overflow: hidden;
+    }
+}

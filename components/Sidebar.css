@@ -63,6 +63,15 @@
 .sidebar-menu li.active {
     background-color: rgba(165, 180, 252, 0.2);
 }
-.sidebar-menu li.active a {
+.sidebar-menu li a.active {
+    background-color: rgba(165, 180, 252, 0.12);
     color: #A5B4FC;
+    border-radius: 8px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #A5B4FC;
 }

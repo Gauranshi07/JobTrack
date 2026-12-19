@@ -14,10 +14,10 @@ const Sidebar = () => {
         </div>
         <div className="sidebar-menu">
             <ul>
-                <li><NavLink to="/" className={({isActive}) => isActive ? "active" : ""}><LayoutDashboard /> Dashboard</NavLink></li>
+                <li><NavLink to="/"><LayoutDashboard /> Dashboard</NavLink></li>
                 <li><NavLink to="/application"><BriefcaseBusiness /> Applications</NavLink></li>
                 <li><NavLink to="/interview"><Calendar /> Interviews</NavLink></li>
-                <li><NavLink to=""><BarChart /> Analytics</NavLink></li>
+                <li><NavLink to="/analytic"><BarChart /> Analytics</NavLink></li>
             </ul>
         </div>
     </div>
