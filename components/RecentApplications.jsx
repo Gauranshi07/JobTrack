@@ -33,8 +33,8 @@ const RecentApplications = ({applications}) => {
               statusBg="#FAD8DC"
             }
             else if(application.status==="Assessment"){
-              color="#8055C7"
-              statusBg="#E5D8FF"
+              color="#E6A23C"
+              statusBg="#FFF0CC"
             }
             else if(application.status==="Interview"){
               color="#8055C7"

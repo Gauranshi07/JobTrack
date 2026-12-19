@@ -9,7 +9,7 @@
     gap: 24px;
     align-items: start;
 }
-.pie-chart {
+.application-pie-chart, .interview-pie-chart {
     background: #F1F0FF;
     border: 1px solid #E8EAF2;
     border-radius: 16px;
@@ -24,10 +24,10 @@
     color: #09092F;
     margin: 0 0 18px;
 }
-.pie-chart .recharts-wrapper {
+.application-pie-chart .recharts-wrapper, .interview-pie-chart .recharts-wrapper {
     margin: 0 auto;
 }
-.pie-chart .recharts-legend-item {
+.application-pie-chart .recharts-legend-item, .interview-pie-chart .recharts-legend-item{
     margin-bottom: 18px;
     font-size: 15px;
     font-weight: 600;
@@ -52,7 +52,7 @@
         grid-template-columns: 1fr;
     }
 
-    .pie-chart {
+    .application-pie-chart, .interview-pie-chart {
         padding: 16px;
         overflow: hidden;
     }

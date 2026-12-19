@@ -40,7 +40,7 @@ const Dashboard = ({applications,interviews}) => {
         <StatCard icon={<BriefcaseBusiness />} count={stats.totalApplication} title="Total Applications" color="#EEF0FF" iconColor="#5145CD" iconBg="#DCDFFF"/>
         <StatCard icon={<Send />} count={stats.Applied} title="Applied" color="#E8F2FF" iconColor="#3575C5" iconBg="#D5E6FF"/>
         <StatCard icon={<Calendar />} count={stats.Interview} title="Interviews" color="#F1EAFF" iconColor="#8055C7" iconBg="#E5D8FF"/>
-        <StatCard icon={<ClipboardCheck/>} count={stats.Assessment} title="Assessment" color="#FCECF5" iconColor="#C05291" iconBg="#F8D8E9" />
+        <StatCard icon={<ClipboardCheck/>} count={stats.Assessment} title="Assessment" color="#FFF7E6" iconColor="#E6A23C" iconBg="#FCE8BD" />
         <StatCard icon={<Trophy />} count={stats.Offer} title="Offers" color="#E6F7EF" iconColor="#269568" iconBg="#D0F0DF"/>
         <StatCard icon={<X />} count={stats.Rejected} title="Rejected" color="#FDECEC" iconColor="#D45B62" iconBg="#FAD8DC"/>
         </div>
