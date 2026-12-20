@@ -1,7 +1,8 @@
 import React from 'react'
 import './InterviewItem.css'
+import {Pencil, Trash2} from 'lucide-react'
 
-const InterviewItem = ({company,title,status,date,round,color,statusbg}) => {
+const InterviewItem = ({company,title,status,date,round,color,statusbg,onEdit,onDelete}) => {
 
     const dateObj = new Date(date + "T00:00:00");
     const day = dateObj.getDate();
@@ -19,8 +20,15 @@ const InterviewItem = ({company,title,status,date,round,color,statusbg}) => {
             <h4 style={{fontSize: '12px'}}>{round}</h4>
         </div>
         </div>
+
+        <div className="interview-parent">
         <div className="interview-item-body">
             <p style={{ color: color, backgroundColor: statusbg }}>{status}</p>
+        </div>
+        <div className="interview-item-button">
+          <button className="edit" onClick={onEdit}><Pencil size={16} /></button>
+          <button className="delete" onClick={onDelete}><Trash2 size={16} /></button>
+        </div>
         </div>
     </div>
   )

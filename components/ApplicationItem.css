@@ -5,16 +5,39 @@
     font-family: 'Inter', sans-serif;
 }
 .application-item{
+    width: 100%;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 0;
 }
-.application-item-header, .application-item-body{
+.application-item-header{
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 10px 0;
+}
+.application-parent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.application-item-body {
+    display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 8px;
-    flex-direction: column;
-    margin: 10px 0;
+    min-width: 110px;
+}
+.application-item-button {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding-right: 15px;
 }
 .application-item-header h1{
     font-size: 17px;
@@ -38,4 +61,21 @@
     text-align: center;
     font-weight: 700;
     font-size: 14px;
+}
+.application-item-button button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+.application-item-button .edit {
+    color: #8055C7;
+    background: none;
+}
+.application-item-button .delete {
+    color: #D45B62;
+    background: none;
 }

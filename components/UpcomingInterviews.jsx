@@ -3,7 +3,7 @@ import './UpcomingInterviews.css'
 import {ArrowRight} from 'lucide-react'
 import InterviewItem from './InterviewItem.jsx'
 
-const UpcomingInterviews = ({interviews}) => {
+const UpcomingInterviews = ({interviews,deleteInter}) => {
   return (
     <div className="upcoming-interviews">
         <div className="upcoming-interviews-header">
@@ -38,6 +38,8 @@ const UpcomingInterviews = ({interviews}) => {
                   status={interview.status}
                   color={color}
                   statusbg={statusbg}
+                  id={interview.id}
+                  onDelete={()=> deleteInter(interview.id)}
                   />
                   <hr></hr>
 

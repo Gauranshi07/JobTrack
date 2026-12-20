@@ -1,5 +1,6 @@
 import React from 'react'
 import {Routes,Route, useLocation} from 'react-router-dom'
+import { v4 as uuidv4 } from 'uuid';
 import Sidebar from '.././components/Sidebar.jsx'
 import Navbar from '.././components/Navbar.jsx'
 import './App.css'
@@ -48,17 +49,27 @@ const App = () => {
   }
   
   function handleApplicationData(newApplication){
+    let applicationData ={id: uuidv4(), ...newApplication}
     setApplications((currState)=>{
-       return [...currState, newApplication]
+       return [...currState, applicationData]
     })
     closeModal();
   }
 
   function handleInterviewData(newInterview){
+    let interviewData={id : uuidv4(), ...newInterview}
     setInterviews((currState)=>{
-      return [...currState, newInterview]
+      return [...currState, interviewData]
     })
     closeModal();
+  }
+
+  function deleteApplication(id){
+    setApplications((delAppli)=>(delAppli.filter(application=> application.id != id)))
+  }
+
+  function deleteInterview(id){
+    setInterviews((delInter)=>(delInter.filter(interview => interview.id != id)))
   }
 
   let pageTitle = "Dashboard";
@@ -89,9 +100,9 @@ const App = () => {
         {modalType==="application" && (<AddApplication closeModal={closeModal} addApplication={handleApplicationData} />)}
         {modalType==="interview" && (<AddInterview closeModal={closeModal} addInterview={handleInterviewData} />)}
         <Routes >
-          <Route path="/" element={<Dashboard applications={applications} interviews={interviews} />} />
-          <Route path="/application" element={<Applications applications={applications}/>} />
-          <Route path="/interview" element={<Interviews interviews={interviews}/>} />
+          <Route path="/" element={<Dashboard applications={applications} interviews={interviews} deleteAppli={deleteApplication} deleteInter={deleteInterview} />} />
+          <Route path="/application" element={<Applications applications={applications} deleteAppli={deleteApplication} />} />
+          <Route path="/interview" element={<Interviews interviews={interviews} deleteInter={deleteInterview} />} />
           <Route path="/analytic" element={<Analytics interviews={interviews} applications={applications}/>} />
         </Routes>
       </div>
