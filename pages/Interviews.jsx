@@ -4,7 +4,7 @@ import InterviewItem from './../components/InterviewItem'
 import {useState} from 'react'
 import './Applications.css'
 
-const Interviews = ({interviews,deleteInter}) => {
+const Interviews = ({interviews,deleteInter,editInter}) => {
   const [searchTerm , setSearchTerm] = useState("")
   const [selectedStatus,setSelectedStatus] = useState("All")
 
@@ -70,6 +70,7 @@ const Interviews = ({interviews,deleteInter}) => {
                   statusbg={statusbg}
                   onDelete={()=> deleteInter(interview.id)}
                   id={interview.id}
+                  onEdit={()=> editInter(interview)}
                   />
                   <hr></hr>
 

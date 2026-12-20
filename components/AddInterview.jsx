@@ -1,9 +1,9 @@
 import React from 'react'
 import {X} from 'lucide-react'
-import {useState} from 'react'
+import {useState,useEffect} from 'react'
 import './AddApplication.css'
 
-const AddInterview = ({closeModal,addInterview}) => {
+const AddInterview = ({closeModal,addInterview,editingInterview,updatedInterview}) => {
   const [formData,setFormData] = useState({
       companyName: "",
       jobRole: "",
@@ -18,9 +18,36 @@ function handleFormData(evt){
  })
 }
 
+useEffect(()=>{
+  if(editingInterview){
+    setFormData({
+      companyName: editingInterview.companyName,
+      jobRole: editingInterview.jobRole,
+      interviewDate: editingInterview.interviewDate,
+      interviewRound: editingInterview.interviewRound,
+      status: editingInterview.status
+  })
+  }
+  else{
+    setFormData({
+      companyName: "",
+      jobRole: "",
+      interviewDate: "",
+      interviewRound: "Technical Round 1",
+      status: "Scheduled"
+  })
+  }
+},[editingInterview])
+
 function handleFormSubmit(evt){
   evt.preventDefault();
-  addInterview(formData);
+  if(editingInterview){
+    updatedInterview({...formData, id: editingInterview.id})
+  }
+  else{
+    addInterview(formData);
+  }
+  closeModal();
   setFormData({
       companyName: "",
       jobRole: "",

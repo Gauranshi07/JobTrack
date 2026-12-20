@@ -4,7 +4,7 @@ import ApplicationItem from '../components/ApplicationItem'
 import {useState} from 'react'
 import './Applications.css'
 
-const Applications = ({applications, deleteAppli}) => {
+const Applications = ({applications, deleteAppli, editAppli}) => {
   const [searchTerm , setSearchTerm] = useState("")
   const [selectedStatus,setSelectedStatus] = useState("All")
 
@@ -81,6 +81,7 @@ const Applications = ({applications, deleteAppli}) => {
                   statusBg={statusBg}
                   onDelete={()=> deleteAppli(application.id)}
                   id={application.id}
+                  onEdit={()=> editAppli(application)}
             />
             <hr></hr>
             </div>

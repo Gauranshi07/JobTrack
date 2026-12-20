@@ -3,7 +3,7 @@ import {ArrowRight} from 'lucide-react'
 import './RecentApplications.css'
 import ApplicationItem from './ApplicationItem.jsx'
 
-const RecentApplications = ({applications,deleteAppli}) => {
+const RecentApplications = ({applications,deleteAppli,editAppli}) => {
   return (
     <div className="recent-applications">
     <div className="main-content">
@@ -55,6 +55,7 @@ const RecentApplications = ({applications,deleteAppli}) => {
                   statusBg={statusBg}
                   id={application.id}
                   onDelete={()=> deleteAppli(application.id)}
+                  onEdit={()=> editAppli(application)}
             />
             <hr></hr>
             </div>

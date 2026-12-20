@@ -1,9 +1,9 @@
 import React from 'react'
 import {X} from 'lucide-react'
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
 import './AddApplication.css'
 
-const AddApplication = ({closeModal,addApplication}) => {
+const AddApplication = ({closeModal,addApplication, editingApplication, updatedApplication}) => {
   const [formData,setFormData] = useState({
       companyName: "",
       jobRole: "",
@@ -17,9 +17,36 @@ function handleFormData(evt){
  })
 }
 
+useEffect(()=>{
+  if(editingApplication){
+    setFormData({
+      companyName: editingApplication.companyName,
+      jobRole: editingApplication.jobRole,
+      applicationDate: editingApplication.applicationDate,
+      status: editingApplication.status
+  })
+  }
+  else{
+    setFormData({
+      companyName: "",
+      jobRole: "",
+      applicationDate: "",
+      status: "Applied"
+  })
+  }
+},[editingApplication])
+
 function handleFormSubmit(evt){
   evt.preventDefault();
-  addApplication(formData);
+  if(editingApplication){
+    updatedApplication(
+      {...formData, id : editingApplication.id}
+    )
+  }
+  else{
+    addApplication(formData);
+  }
+  closeModal();
   setFormData({
       companyName: "",
       jobRole: "",
@@ -27,6 +54,7 @@ function handleFormSubmit(evt){
       status: "Applied"
   })
 }
+
   return (
     <div className="modal-overlay">
       <div className="modal-container">

@@ -15,6 +15,8 @@ import Analytics from '../pages/Analytics.jsx'
 const App = () => {
 
   const [modalType, setModalType] = useState(null);
+  const [editingApplication, setEditingApplication] = useState(null);
+  const [editingInterview, setEditingInterview] = useState(null);
   const [applications,setApplications]=useState(()=>{
     let dataAppli=localStorage.getItem("applications")
     if(dataAppli===null){
@@ -72,6 +74,43 @@ const App = () => {
     setInterviews((delInter)=>(delInter.filter(interview => interview.id != id)))
   }
 
+  function handleEditApplication(application){
+    console.log("Edit clicked:", application);
+    setEditingApplication(application)
+    setModalType("application")
+  }
+
+  function handleUpdateApplication(updatedApplication){
+    setApplications((currApplication)=>{ 
+    return currApplication.map((application)=> {
+     if( application.id === updatedApplication.id){
+      return updatedApplication;
+     }
+     else{
+      return application;
+     }
+    })
+  }
+)}
+
+function handleEditInterview(interview){
+  setEditingInterview(interview)
+  setModalType("interview")
+}
+
+function handleUpdatedInterview(updatedInterview){
+  setInterviews((currInterview)=>{
+    return currInterview.map((interview) => {
+      if(interview.id === updatedInterview.id){
+        return updatedInterview;
+      }
+      else{
+        return interview;
+      }
+    })
+  })
+}
+
   let pageTitle = "Dashboard";
   let pageSubTitle = "Track your job search progress and stay on top of your opportunities.";
 
@@ -97,12 +136,12 @@ const App = () => {
       <Sidebar/>
       <div className="main-content">
         <Navbar handleModal={openHandler} title={pageTitle} subTitle={pageSubTitle} />
-        {modalType==="application" && (<AddApplication closeModal={closeModal} addApplication={handleApplicationData} />)}
-        {modalType==="interview" && (<AddInterview closeModal={closeModal} addInterview={handleInterviewData} />)}
+        {modalType==="application" && (<AddApplication closeModal={closeModal} addApplication={handleApplicationData} editingApplication={editingApplication} updatedApplication={handleUpdateApplication} />)}
+        {modalType==="interview" && (<AddInterview closeModal={closeModal} addInterview={handleInterviewData} editingInterview={editingInterview} updatedInterview={handleUpdatedInterview} />)}
         <Routes >
-          <Route path="/" element={<Dashboard applications={applications} interviews={interviews} deleteAppli={deleteApplication} deleteInter={deleteInterview} />} />
-          <Route path="/application" element={<Applications applications={applications} deleteAppli={deleteApplication} />} />
-          <Route path="/interview" element={<Interviews interviews={interviews} deleteInter={deleteInterview} />} />
+          <Route path="/" element={<Dashboard applications={applications} interviews={interviews} deleteAppli={deleteApplication} deleteInter={deleteInterview} editAppli={handleEditApplication} editInter={handleEditInterview} />} />
+          <Route path="/application" element={<Applications applications={applications} deleteAppli={deleteApplication} editAppli={handleEditApplication} />} />
+          <Route path="/interview" element={<Interviews interviews={interviews} deleteInter={deleteInterview} editInter={handleEditInterview} />} />
           <Route path="/analytic" element={<Analytics interviews={interviews} applications={applications}/>} />
         </Routes>
       </div>

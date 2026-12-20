@@ -6,7 +6,7 @@ import './Dashboard.css'
 import UpcomingInterviews from '../components/UpcomingInterviews.jsx'
 
 
-const Dashboard = ({applications,interviews,deleteAppli,deleteInter}) => {
+const Dashboard = ({applications,interviews,deleteAppli,deleteInter, editAppli, editInter}) => {
 
   let stats = applications.reduce((acc,application)=>{
           if(application.status=="Applied"){
@@ -45,8 +45,8 @@ const Dashboard = ({applications,interviews,deleteAppli,deleteInter}) => {
         <StatCard icon={<X />} count={stats.Rejected} title="Rejected" color="#FDECEC" iconColor="#D45B62" iconBg="#FAD8DC"/>
         </div>
         <div className="applications-interview-section">
-            <RecentApplications applications={applications} deleteAppli={deleteAppli} />
-            <UpcomingInterviews interviews={interviews} deleteInter={deleteInter} />
+            <RecentApplications applications={applications} deleteAppli={deleteAppli} editAppli={editAppli} />
+            <UpcomingInterviews interviews={interviews} deleteInter={deleteInter} editInter={editInter} />
         </div>
     </div>
   )
