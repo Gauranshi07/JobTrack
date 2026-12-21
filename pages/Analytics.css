@@ -3,6 +3,12 @@
     background-color: #F8F9FC;
     min-height: 100%;
 }
+.analytics-page .statcards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
 .charts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

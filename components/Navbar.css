@@ -66,3 +66,66 @@
     background-color: #90aade;
     color: #191212;
 }
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 24px;
+        gap: 14px;
+    }
+
+    .navbar-title h1 {
+        font-size: 22px;
+    }
+
+    .navbar-profile {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 750px) {
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 16px;
+        margin-top: 12px;
+        gap: 15px;
+    }
+
+    .navbar-title {
+        width: 100%;
+    }
+
+    .navbar-title h1 {
+        font-size: 22px;
+    }
+
+    .navbar-title h3 {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .navbar-profile {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .navbar-profile {
+        gap: 8px;
+    }
+
+    .navbar-profile-button {
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+
+    .navbar-profile span {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+}
